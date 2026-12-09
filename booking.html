@@ -3,92 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulir Pemesanan | NanjakJawa</title>
+    <meta name="theme-color" content="#123c31">
+    <meta name="description" content="Lengkapi detail perjalanan dan pesan simulasi pendakian bersama Muncakin Aja!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Pesan Pendakian | Muncakin Aja!</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-
-    <!-- Navigasi -->
-    <header>
-        <nav class="navbar">
-            <div class="logo">Nanjak<span>Jawa</span>.</div>
+<body class="page-soft">
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Navigasi utama">
+            <a class="logo" href="index.html" aria-label="Muncakin Aja, beranda">Muncakin<span>Aja!</span></a>
             <ul class="nav-links">
-                <li><a href="index.html">← Kembali ke Beranda</a></li>
+                <li><a href="index.html">← Kembali ke beranda</a></li>
             </ul>
         </nav>
     </header>
 
-    <main class="booking-main">
-        <div class="form-card">
-            <h2>Formulir Booking Pendakian</h2>
-            <p>Silakan isi data diri Anda untuk mengamankan slot pendakian.</p>
-            
-            <!-- Form UI Interaktif (Tanpa Database, divalidasi pakai JS) -->
-            <form id="bookingForm">
-                <div class="form-group">
-                    <label for="nama">Nama Lengkap</label>
-                    <input type="text" id="nama" placeholder="Masukkan nama sesuai KTP" required>
+    <main class="booking-main container">
+        <div class="page-intro">
+            <span class="eyebrow">Rencanakan perjalananmu</span>
+            <h1>Satu langkah menuju puncak.</h1>
+            <p>Lengkapi detail pendakian. Estimasi biaya akan diperbarui otomatis.</p>
+        </div>
+
+        <div class="booking-layout">
+            <section class="form-card" aria-labelledby="booking-title">
+                <div class="card-heading">
+                    <span class="step-number" aria-hidden="true">01</span>
+                    <div>
+                        <h2 id="booking-title">Detail pemesanan</h2>
+                        <p>Pastikan informasi perjalananmu sudah benar.</p>
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="gunung">Pilihan Gunung</label>
-                    <select id="gunung" required>
-                        <option value="">-- Pilih Gunung --</option>
-                        <option value="Gunung Bromo">Gunung Bromo</option>
-                        <option value="Gunung Semeru">Gunung Semeru</option>
-                        <option value="Gunung Prau">Gunung Prau</option>
-                        <option value="Gunung Merbabu">Gunung Merbabu</option>
-                    </select>
-                </div>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="nama">Nama lengkap</label>
+                        <input type="text" id="nama" name="nama" autocomplete="name" placeholder="Nama sesuai identitas" required>
+                    </div>
 
-                <div class="form-group">
-                    <label for="tanggal">Tanggal Keberangkatan</label>
-                    <input type="date" id="tanggal" required>
-                </div>
+                    <div class="form-group">
+                        <label for="gunung">Destinasi pendakian</label>
+                        <select id="gunung" name="gunung" required>
+                            <option value="">Pilih gunung</option>
+                            <option value="Gunung Bromo">Gunung Bromo</option>
+                            <option value="Gunung Semeru">Gunung Semeru</option>
+                            <option value="Gunung Prau">Gunung Prau</option>
+                            <option value="Gunung Merbabu">Gunung Merbabu</option>
+                        </select>
+                    </div>
 
-                <div class="form-group">
-                    <label for="jumlah">Jumlah Anggota Tim</label>
-                    <input type="number" id="jumlah" min="1" max="10" value="1" required>
-                </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="tanggal">Tanggal keberangkatan</label>
+                            <input type="date" id="tanggal" name="tanggal" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jumlah">Jumlah pendaki</label>
+                            <input type="number" id="jumlah" name="jumlah" min="1" max="10" value="1" inputmode="numeric" required>
+                        </div>
+                    </div>
 
-                <button type="submit" class="btn-primary" style="width: 100%; border:none; cursor:pointer;">Konfirmasi & Pesan Sekarang</button>
-            </form>
+                    <p class="form-hint">Maksimal 10 pendaki dalam satu pemesanan.</p>
+                    <button type="submit" class="btn-primary btn-full">Konfirmasi pemesanan <span aria-hidden="true">↗</span></button>
+                </form>
+            </section>
+
+            <aside class="booking-summary" aria-labelledby="summary-title">
+                <span class="summary-label">Ringkasan perjalanan</span>
+                <h2 id="summary-title">Estimasi biaya</h2>
+                <div class="summary-mountain" aria-hidden="true">▲</div>
+                <div class="summary-row">
+                    <span>Destinasi</span>
+                    <strong id="summary-mountain-name">Pilih gunung</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Harga per orang</span>
+                    <strong id="summary-unit-price">—</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Jumlah pendaki</span>
+                    <strong id="summary-quantity">1 orang</strong>
+                </div>
+                <div class="summary-total">
+                    <span>Total estimasi</span>
+                    <strong id="summary-total">Pilih destinasi</strong>
+                </div>
+                <p class="summary-note">Harga adalah estimasi simulasi untuk satu kali pemesanan dan belum termasuk kebutuhan pribadi.</p>
+            </aside>
         </div>
     </main>
 
-    <footer>
-        <p>&copy; 2026 MuncakinAja end Simulation.</p>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="logo logo-light" href="index.html">Muncakin<span>Aja!</span></a>
+            <p>Jalan lebih jauh. Jaga alam selalu.</p>
+            <small>&copy; 2026 Muncakin Aja!</small>
+        </div>
     </footer>
-
-    <!-- JavaScript khusus halaman booking atau digabung -->
-    <script>
-        document.getElementById("bookingForm").addEventListener("submit", function(e) {
-            e.preventDefault(); // Mencegah form reload halaman secara kasar
-            
-            const nama = document.getElementById("nama").value;
-            const gunung = document.getElementById("gunung").value;
-            const tanggal = document.getElementById("tanggal").value;
-            
-            // Simulasi sukses UI/UX modern
-            alert(`🎉 Berhasil! Halo ${nama}, registrasi pendakian ke ${gunung} untuk tanggal ${tanggal} telah tercatat di sistem simulasi kami.`);
-            
-            // Redirect balik ke beranda setelah diklik OK
-            window.location.href = "index.html";
-        });
-
-        // 4. INTERAKSI TOMBOL PESAN (Event Delegation)
-mountainListContainer.addEventListener("click", (e) => {
-    if (e.target.classList.contains("btn-pesan")) {
-        const namaGunung = e.target.getAttribute("data-nama");
-        
-        // --- TAMBAHAN BAGIAN INI ---
-        // Simpan nama gunung yang dipilih ke memori browser (localStorage)
-        localStorage.setItem("selectedMountain", namaGunung);
-        
-        // Pindah ke halaman booking.html
-        window.location.href = "booking.html";
-    }
-});
-    </script>
+    <script src="js/script.js"></script>
 </body>
 </html>

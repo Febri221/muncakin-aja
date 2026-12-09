@@ -122,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const updateSummary = () => {
             const mountain = mountains.find((item) => item.name === mountainSelect.value);
             const quantity = Number(quantityInput.value);
-            document.getElementById("summary-mountain").textContent = mountain ? mountain.name : "Pilih gunung";
+            document.getElementById("summary-mountain-name").textContent = mountain ? mountain.name : "Pilih gunung";
             document.getElementById("summary-unit-price").textContent = mountain ? formatCurrency(mountain.price) : "—";
             document.getElementById("summary-quantity").textContent = `${quantity} orang`;
             document.getElementById("summary-total").textContent = mountain && quantity > 0
